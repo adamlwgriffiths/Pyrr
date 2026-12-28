@@ -55,9 +55,33 @@ class test_object_matrix44(unittest.TestCase):
     def test_perspective_projection_bounds(self):
         pass
 
-    @unittest.skip('Not implemented')
     def test_orthogonal_projection(self):
-        pass
+        # The object API takes top before bottom, while the procedural API
+        # takes bottom before top. Preserve the public object API order.
+        expected = matrix44.create_orthogonal_projection(-3., 5., -2., 7., 1., 9.)
+        positional = Matrix44.orthogonal_projection(-3., 5., 7., -2., 1., 9.)
+        named = Matrix44.orthogonal_projection(
+            left=-3., right=5., top=7., bottom=-2., near=1., far=9.)
+        np.testing.assert_array_equal(np.asarray(positional), expected)
+        np.testing.assert_array_equal(np.asarray(named), expected)
+
+    def test_orthogonal_projection_clip_space(self):
+        m = Matrix44.orthogonal_projection(-3., 5., 7., -2., 1., 9.)
+        points = (
+            ((-3., -2., -1., 1.), (-1., -1., -1., 1.)),
+            ((5., 7., -9., 1.), (1., 1., 1., 1.)),
+            ((1., 2.5, -5., 1.), (0., 0., 0., 1.)),
+        )
+        for point, expected in points:
+            projected = matrix44.apply_to_vector(m, np.array(point))
+            np.testing.assert_allclose(projected, expected, atol=1e-7)
+
+    def test_orthogonal_projection_dtype_and_reversed_bounds(self):
+        # Deliberately reversed bounds remain supported, with explicit dtype.
+        m = Matrix44.orthogonal_projection(-3., 5., -2., 7., 1., 9., dtype=np.float32)
+        self.assertEqual(m.dtype, np.dtype(np.float32))
+        expected = matrix44.create_orthogonal_projection(-3., 5., 7., -2., 1., 9., dtype=np.float32)
+        np.testing.assert_array_equal(np.asarray(m), expected)
 
     @unittest.skip('Not implemented')
     def test_from_translation(self):
