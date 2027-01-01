@@ -30,5 +30,15 @@ class test_trig(unittest.TestCase):
     def test_calculate_plane_size(self):
         pass
 
+
+def test_pyrr_fov():
+    import numpy as np
+    from pyrr import trig as m
+
+    np.testing.assert_allclose(m.calculate_height(90., 3.), 6.)
+    np.testing.assert_allclose(m.calculate_zoom(90., 6.), 3.)
+    np.testing.assert_allclose(m.calculate_plane_size(2., 90., 3.), [12., 6.])
+
+
 if __name__ == '__main__':
     unittest.main()
