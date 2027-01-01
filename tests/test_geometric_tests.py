@@ -317,6 +317,15 @@ class test_geometric_tests(unittest.TestCase):
         np.testing.assert_array_almost_equal(intersections[1], np.array([1.41, 1.62, 0.67]), decimal=2)
 
 
+def test_pyrr_segment():
+    import numpy as np
+    from pyrr import geometric_tests as m
+
+    p = np.array([2., 3., 4.])
+    line = np.stack((p, p))
+    assert m.point_intersect_line_segment(p + 1., line) is None
+    np.testing.assert_array_equal(m.point_intersect_line_segment(p, line), p)
+
 
 if __name__ == '__main__':
     unittest.main()
