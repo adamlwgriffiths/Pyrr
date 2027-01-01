@@ -110,6 +110,11 @@ def add_aabbs(aabb, aabbs):
 def centre_point(aabb):
     """Returns the centre point of the AABB.
     """
+    if aabb.dtype.kind in 'iu':
+        if aabb.itemsize == 8:
+            # Opposite-sign endpoints can cancel beyond float precision.
+            return np.array([(int(lo) + int(hi)) * 0.5 for lo, hi in zip(*aabb)])
+        return np.add(aabb[0], aabb[1], dtype=float) * 0.5
     return (aabb[0] + aabb[1]) * 0.5
 
 @all_parameters_as_numpy_arrays
