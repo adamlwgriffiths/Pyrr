@@ -150,6 +150,15 @@ class test_aabb(unittest.TestCase):
         expected = np.array([[1,1,1],[1,1,1],[-1,-1,-1],[-1,-1,-1]])
         self.assertTrue(np.array_equal(result, expected))
 
+
+def test_pyrr_box_center():
+    import numpy as np
+    from pyrr import aabb as m
+
+    box = np.array([[120, 100, -128], [124, 101, -124]], dtype=np.int8)
+    np.testing.assert_allclose(m.centre_point(box), [122., 100.5, -126.])
+
+
 if __name__ == '__main__':
     unittest.main()
 
