@@ -50,6 +50,9 @@ def point_intersect_line_segment(point, line):
     dot = vector.dot(rp, rl)
     squared_length = vector.squared_length(rl)
 
+    if squared_length == 0.0 and not np.any(rl):
+        return point if np.array_equal(point, line[0]) else None
+
     if np.count_nonzero(cross) > 0:
         return None
 
