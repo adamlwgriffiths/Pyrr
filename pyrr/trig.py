@@ -28,7 +28,7 @@ def calculate_zoom(fov, height=1.0):
     """Calculates the zoom (distance) from the camera
     with the specified FOV and height of image.
 
-    :param float fov: The FOV to use.
+    :param float fov: The FOV to use in degrees.
     :param float height: The height of the image at the
         desired distance.
     :rtype: float
@@ -37,21 +37,20 @@ def calculate_zoom(fov, height=1.0):
     :raise ZeroDivisionError: Raised if the fov is
         0.0.
     """
-    return float(height) / math.tan(fov / 2.0)
+    return float(height) / (2.0 * math.tan(math.radians(fov) / 2.0))
 
 def calculate_height(fov, zoom):
     """Performs the opposite of calculate_fov.
     Used to find the current height at a specific distance.
 
-    :param float fov: The current FOV.
+    :param float fov: The current FOV in degrees.
     :param float zoom: The distance to calculate the height
         for.
     :rtype: float
     :return: The height at the specified distance for the
         specified FOV.
     """
-    height = zoom * (math.tan(fov / 2.0))
-    return height
+    return 2.0 * zoom * math.tan(math.radians(fov) / 2.0)
 
 def calculate_plane_size(aspect_ratio, fov, distance):
     """Calculates the width and height of a plane at the
@@ -59,7 +58,7 @@ def calculate_plane_size(aspect_ratio, fov, distance):
     and aspect ratio of the viewport.
 
     :param float aspect_ratio: The aspect ratio of the viewport.
-    :param float fov: The FOV of the frustrum.
+    :param float fov: The FOV of the frustrum in degrees.
     :param float distance: The distance from the origin/camera
         of the plane to calculate.
     :rtype: (float,float)
@@ -68,9 +67,6 @@ def calculate_plane_size(aspect_ratio, fov, distance):
     # http://www.songho.ca/opengl/gl_transform.html
     # http://nehe.gamedev.net/article/replacement_for_gluperspective/21002/
     # http://steinsoft.net/index.php?site=Programming/Code%20Snippets/OpenGL/gluperspective&printable=1
-    tangent = math.radians(fov)
-    height = distance * tangent
-    width = height * aspect_ratio
-
-    return width * 2.0, height * 2.0
+    height = calculate_height(fov, distance)
+    return height * aspect_ratio, height
 
