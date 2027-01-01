@@ -160,9 +160,5 @@ def maximum(bb):
     return aabb.maximum(bb)
 
 def clamp_points(bb, points):
-    """Takes a list of points and modifies them to
-    fit within the AABB.
-    """
-    # use the same function as present in AABB
-    aabb.clamp_points(bb, points)
-
+    """Return coordinates clipped to the bounds of the AAMBB."""
+    return aabb.clamp_points(bb, points)
