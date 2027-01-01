@@ -70,6 +70,15 @@ class test_aambb(unittest.TestCase):
         self.assertTrue(np.array_equal(aambb.centre_point(result), [0.0,0.0,0.0]))
 
 
+def test_pyrr_clamp():
+    import numpy as np
+    from pyrr import aambb as m
+
+    box = np.array([[-2., -2., -2.], [2., 2., 2.]])
+    p = np.array([[3., -4., 1.]])
+    np.testing.assert_array_equal(m.clamp_points(box, p), [[2., -2., 1.]])
+
+
 if __name__ == '__main__':
     unittest.main()
 
